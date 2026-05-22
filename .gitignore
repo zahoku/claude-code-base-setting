@@ -1,0 +1,17 @@
+# venv
+.venv/
+__pycache__/
+*.pyc
+
+# MkDocs build
+site/
+
+# macOS
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+
+# claude
+.claude/settings.local.json

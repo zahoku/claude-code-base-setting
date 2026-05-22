@@ -1,0 +1,7 @@
+mkdocs-material>=9.5
+mkdocs-material[imaging]>=9.5
+mkdocs-glightbox>=0.4
+mkdocs-awesome-pages-plugin>=2.9
+pymdown-extensions>=10.7
+mkdocs-minify-plugin>=0.7
+mkdocs-redirects>=1.2

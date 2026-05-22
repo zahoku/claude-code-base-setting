@@ -1,0 +1,140 @@
+site_name: Claude Code 베이스 세팅
+site_description: Claude Code agents 최근 한달 기능 정리 + 내 환경 매뉴얼
+site_author: Anthony Bang
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+dev_addr: 127.0.0.1:9100
+
+# includes/ 안의 파일은 snippets auto_append로 다른 페이지에 부착되는 fragment.
+# nav에 등록할 페이지가 아니므로 INFO 메시지 숨김.
+not_in_nav: |
+  /includes/
+
+theme:
+  name: material
+  language: ko
+  font:
+    text: Noto Sans KR
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 시스템 모드 따라가기
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: 다크 모드로
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: 라이트 모드로
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.path
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.tooltips
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+    annotation: material/arrow-right-circle
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/solid/envelope
+      link: mailto:zahoku@gmail.com
+  generator: false
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "¶"
+      toc_depth: 4
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.caret
+  - pymdownx.tilde
+  - pymdownx.smartsymbols
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search:
+      lang:
+        - ko
+        - en
+
+nav:
+  - 홈: index.md
+  - Claude 기능:
+    - features/index.md
+    - 최근 한달 changelog: features/changelog-2026-04-05.md
+    - Skills: features/skills.md
+    - Subagents: features/subagents.md
+    - Agent View: features/agent-view.md
+    - Hooks: features/hooks.md
+    - Plugins: features/plugins.md
+    - MCP: features/mcp.md
+    - Slash Commands: features/slash-commands.md
+  - 내 세팅 매뉴얼:
+    - manuals/index.md
+    - 글로벌 CLAUDE.md: manuals/global-claude-md.md
+    - settings.json: manuals/settings-json.md
+    - 메모리 시스템: manuals/memory-system.md
+    - Obsidian Vault 전략: manuals/obsidian-vault.md
+    - 결제 정보 추적: manuals/payment-tracking.md
+  - 작업 방식:
+    - workflow/index.md
+    - 자율 커밋 룰: workflow/commit-workflow.md
+    - 진단 우선 원칙: workflow/diagnostic-first.md
+    - 시스템 영향 작업: workflow/system-impact.md
+  - 용어집: glossary/index.md
